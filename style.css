@@ -1,0 +1,104 @@
+  :root{
+      --sky1:#070b22; /* deep night */
+      --sky2:#0a153a; /* horizon blend */
+      --glow:#9fd3ff;
+      --moon:#e6f7ff;
+      --ground1:#061018;
+      --ground2:#0a1f17;
+      --stem:#1f8a47;
+      --leaf:#29a35b;
+      --petal1:#ff7ab6;
+      --petal2:#ffd1e6;
+      --center:#ffd75e;
+      --neon:#ff9bd2;
+    }
+
+    * { box-sizing: border-box; }
+    html,body{
+      height:100%;
+      margin:0;
+      overflow:hidden;
+      font-family: system-ui, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 70% -10%, #193a66 0%, var(--sky2) 20%, var(--sky1) 65%);
+      color:#fff;
+    }
+
+    .scene{
+      position:relative;
+      width:100%;
+      height:100%;
+      isolation:isolate;
+    }
+
+    /* Stars */
+    .stars{ position:absolute; inset:0; overflow:hidden; }
+    .stars i{
+      position:absolute; width:2px; height:2px; background: white; opacity:.6; border-radius:50%;
+      animation: twinkle 3.5s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(255,255,255,.6));
+    }
+    @keyframes twinkle{ 50%{ opacity:.15; transform:scale(.8)} }
+
+    /* Moon */
+    .moon{
+      position:absolute; right:8vw; top:8vh; width:140px; aspect-ratio:1; border-radius:50%; background: radial-gradient(circle at 30% 30%, var(--moon) 0 55%, #b4d9ff 60% 62%, transparent 65%);
+      box-shadow: 0 0 40px 10px rgba(159,211,255,.35), 0 0 120px 30px rgba(159,211,255,.2) inset;
+      z-index:1;
+    }
+
+    /* Ground */
+    .ground{
+      position:absolute; left:0; right:0; bottom:0; height:35vh; z-index:2;
+      background: radial-gradient(60vw 18vh at 20% 100%, var(--ground2), transparent 70%),
+                  radial-gradient(80vw 20vh at 80% 100%, #0c1f2b, transparent 70%),
+                  linear-gradient(180deg, #0a1821, #061018 40%);
+      mask-image: radial-gradient(100% 100% at 50% 130%, black 55%, transparent 75%);
+    }
+
+    /* Fireflies */
+    .fireflies{ position:absolute; inset:0; pointer-events:none; z-index:3; }
+    .fireflies span{
+      position:absolute; width:4px; height:4px; border-radius:50%; background: rgba(255,255,200,.9);
+      filter: blur(.4px) drop-shadow(0 0 6px rgba(255,255,180,.9));
+      animation: float 9s ease-in-out infinite, blink 2.6s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+    @keyframes float{
+      0%{ transform: translate(0,0) scale(1) }
+      50%{ transform: translate(var(--dx,20px), var(--dy,-40px)) scale(1.2) }
+      100%{ transform: translate(0,0) scale(1) }
+    }
+    @keyframes blink{ 50%{ opacity:.25 } }
+
+    /* Flowers (SVG wrapper) */
+    svg#garden{ position:absolute; inset:0; z-index:4; }
+
+    /* Swaying animation for flower groups */
+    .sway{ transform-origin: bottom center; animation: sway 6s ease-in-out infinite; }
+    @keyframes sway{ 0%,100%{ transform: rotate(-2deg)} 50%{ transform: rotate(2deg) } }
+
+    /* Blossom animation */
+    .blossom{ transform-box: fill-box; transform-origin: center; scale: 0; animation: bloom .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: var(--delay,0s); }
+    @keyframes bloom{ to{ scale: 1 } }
+
+    /* "i love you" neon script */
+    .love-wrap{ position:absolute; left:50%; bottom:14vh; transform: translateX(-50%); z-index:5; }
+    #love-svg{ width:min(90vw, 1000px); height:auto; overflow:visible; }
+    #love-text{
+      font: 700 120px/1.1 "Brush Script MT", "Segoe Script", cursive;
+      fill: transparent; stroke: var(--neon); stroke-width:3;
+      filter: drop-shadow(0 0 10px rgba(255,155,210,.7)) drop-shadow(0 0 25px rgba(255,155,210,.4));
+      stroke-dasharray: var(--len,1200); stroke-dashoffset: var(--len,1200);
+      animation: write 4s ease forwards 1.2s;
+    }
+    @keyframes write{ to{ stroke-dashoffset: 0 } }
+    #love-fill{ fill: var(--neon); opacity: 0; filter: drop-shadow(0 0 12px rgba(255,155,210,.7)); animation: appear .8s ease forwards 4s; }
+    @keyframes appear{ to{ opacity: 1 } }
+
+    /* Sub glow text */
+    .sub{ position:absolute; width:100%; text-align:center; bottom:9vh; letter-spacing:.25rem; text-transform:uppercase; font-size:12px; opacity:.8; }
+
+    /* Responsive tweaks */
+    @media (max-width:720px){
+      #love-text{ font-size: 72px; }
+      .moon{ width:110px }
+    }
